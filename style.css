@@ -1,0 +1,1584 @@
+
+:root {
+    --sand: #e9e1d4;
+    --ivory: #f7f4ee;
+    --clay: #a7654d;
+    --olive: #626b50;
+    --espresso: #302820;
+    --muted: #786e62;
+    --line: rgba(48,40,32,.18);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+}
+
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--espresso);
+    font: 14px/1.7 var(--sans);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   ANNOUNCEMENT BAR
+======================================== */
+
+.announcement {
+    background: var(--espresso);
+    color: var(--ivory);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 9px;
+    letter-spacing: .2em;
+}
+
+
+/* ========================================
+   HEADER & NAVIGATION
+======================================== */
+
+.site-header {
+    height: 82px;
+    padding: 0 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ivory);
+    position: relative;
+    z-index: 5;
+}
+
+.wordmark,
+.footer-wordmark {
+    font-size: 19px;
+    letter-spacing: .13em;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.wordmark span,
+.footer-wordmark span {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .32em;
+    font-weight: 400;
+    margin-top: 6px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px,3vw,48px);
+    font-size: 9px;
+    letter-spacing: .17em;
+}
+
+.main-nav a,
+.footer-links a {
+    transition: opacity .2s;
+}
+
+.main-nav a:hover,
+.footer-links a:hover {
+    opacity: .55;
+}
+
+.nav-cta {
+    border: 1px solid var(--espresso);
+    padding: 11px 18px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--espresso);
+    font-size: 24px;
+}
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero {
+    height: 690px;
+    max-height: 82vh;
+    min-height: 580px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #777064;
+    color: white;
+}
+
+.hero-image,
+.hero-shade {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image {
+    background: url("images/BACKGROUNDIMAGE.jpg") center 48% / cover no-repeat;
+}
+
+.hero-shade {
+    background:
+        linear-gradient(90deg,rgba(30,25,21,.52),rgba(30,25,21,.08) 78%),
+        linear-gradient(0deg,rgba(30,25,21,.22),transparent 45%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    margin-left: 11vw;
+    padding: 40px 24px 40px 0;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: .22em;
+    color: var(--clay);
+    margin: 0 0 22px;
+    font-weight: 600;
+}
+
+.eyebrow.light {
+    color: #e8d7c7;
+}
+
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+h1,
+h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(56px,8vw,108px);
+}
+
+h2 {
+    font-size: clamp(42px,5.3vw,70px);
+}
+
+h1 em,
+h2 em {
+    font-weight: 400;
+}
+
+
+/* ========================================
+   BUTTONS & LINKS
+======================================== */
+
+.button {
+    display: inline-flex;
+    gap: 28px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    min-width: 205px;
+    border: 1px solid;
+    font: 600 9px var(--sans);
+    letter-spacing: .15em;
+    transition: background .2s,color .2s;
+}
+
+.button span,
+.text-link span {
+    font-size: 16px;
+}
+
+.button-light {
+    border-color: rgba(255,255,255,.8);
+    color: white;
+    margin-top: 34px;
+}
+
+.button-light:hover {
+    background: white;
+    color: var(--espresso);
+}
+
+.button-dark {
+    background: var(--espresso);
+    color: var(--ivory);
+    border-color: var(--espresso);
+    cursor: pointer;
+}
+
+.button-dark:hover {
+    background: var(--clay);
+    border-color: var(--clay);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--clay);
+    padding-bottom: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    margin-top: 14px;
+}
+
+.light-link {
+    border-color: rgba(255,255,255,.55);
+}
+
+
+/* ========================================
+   HERO CAPTION & SECTION SPACING
+======================================== */
+
+.hero-caption {
+    position: absolute;
+    right: 6vw;
+    bottom: 28px;
+    z-index: 1;
+    font-size: 8px;
+    letter-spacing: .2em;
+}
+
+.section-pad {
+    padding: 115px 11vw;
+}
+
+
+/* ========================================
+   INTRO SECTION
+======================================== */
+
+.intro {
+    text-align: center;
+    padding-top: 125px;
+    padding-bottom: 125px;
+}
+
+.intro h2 {
+    font-size: clamp(42px,5.4vw,72px);
+}
+
+.intro-copy {
+    max-width: 430px;
+    margin: 28px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 48px;
+}
+
+.section-heading h2 {
+    font-size: clamp(42px,5vw,64px);
+}
+
+.heading-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0 0 5px;
+}
+
+
+/* ========================================
+   GALLERY / PORTFOLIO
+======================================== */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    grid-template-rows: 300px 260px;
+    gap: 18px;
+}
+
+.gallery-item {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--sand);
+}
+
+.gallery-item img {
+    transition: transform .7s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-tall {
+    grid-row: span 2;
+}
+
+.gallery-item:after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(transparent,rgba(20,17,14,.4));
+}
+
+.gallery-item span {
+    position: absolute;
+    z-index: 1;
+    bottom: 20px;
+    left: 22px;
+    right: 22px;
+    color: white;
+    font-size: 9px;
+    letter-spacing: .2em;
+    display: flex;
+    justify-content: space-between;
+}
+
+.gallery-item b {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.gallery-note {
+    text-align: right;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+
+/* ========================================
+   STATEMENT SECTION
+======================================== */
+
+.statement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+    background: var(--olive);
+    color: var(--ivory);
+}
+
+.statement-image {
+    background: url("images/AZcouple1.jpg") center/cover;
+    min-height: 550px;
+}
+
+.statement-copy {
+    align-self: center;
+    padding: 80px clamp(35px,7vw,110px);
+}
+
+.statement-copy h2 {
+    font-size: clamp(42px,4.7vw,62px);
+}
+
+.statement-copy>p:not(.eyebrow) {
+    color: rgba(255,255,255,.78);
+    max-width: 390px;
+    font-size: 12px;
+    margin: 28px 0;
+}
+
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 11vw;
+    align-items: center;
+}
+
+.about-photo {
+    height: 570px;
+    position: relative;
+    background: var(--sand);
+}
+
+.photo-label {
+    position: absolute;
+    bottom: -15px;
+    right: -18px;
+    background: var(--clay);
+    color: white;
+    padding: 12px 18px;
+    font-size: 8px;
+    letter-spacing: .17em;
+}
+
+.about-copy h2 {
+    margin-bottom: 28px;
+}
+
+.about-copy p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 17px;
+    max-width: 470px;
+}
+
+
+/* ========================================
+   EXPERIENCE SECTION
+======================================== */
+
+.experience {
+    background: var(--sand);
+    text-align: center;
+}
+
+.experience h2 {
+    margin-bottom: 65px;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 45px;
+    text-align: left;
+}
+
+.experience-grid article {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.experience-grid article>span {
+    font: italic 22px var(--serif);
+    color: var(--clay);
+}
+
+.experience-grid h3 {
+    font-size: 9px;
+    letter-spacing: .2em;
+    margin: 22px 0 12px;
+}
+
+.experience-grid p {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 290px;
+}
+
+
+/* ========================================
+   INVESTMENT SECTION
+======================================== */
+
+.investment {
+    min-height: 530px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(45,34,27,.42),rgba(45,34,27,.52)),
+        url("https://images.unsplash.com/photo-1507504031003-b417219a0e5b?auto=format&fit=crop&w=2200&q=85") center/cover;
+}
+
+.investment-inner {
+    padding: 90px 24px;
+}
+
+.investment h2 {
+    font-size: clamp(48px,6vw,78px);
+}
+
+.investment-inner>p:not(.eyebrow) {
+    max-width: 400px;
+    margin: 24px auto 0;
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   INQUIRY SECTION & FORM
+======================================== */
+
+.inquire {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 10vw;
+}
+
+.inquire-heading h2 {
+    font-size: clamp(43px,5vw,65px);
+}
+
+.inquire-heading>p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 310px;
+}
+
+.small-note {
+    margin-top: 38px;
+    font-size: 10px!important;
+}
+
+.small-note a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.inquiry-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+}
+
+.inquiry-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.inquiry-form .full {
+    grid-column: 1/-1;
+}
+
+.inquiry-form input,
+.inquiry-form textarea {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    border-radius: 0;
+    padding: 10px 0 12px;
+    font: 12px var(--sans);
+    color: var(--espresso);
+    outline: none;
+    resize: vertical;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.inquiry-form input:focus,
+.inquiry-form textarea:focus {
+    border-color: var(--clay);
+}
+
+.inquiry-form input::placeholder,
+.inquiry-form textarea::placeholder {
+    color: #a49a8e;
+}
+
+.inquiry-form button {
+    justify-self: start;
+}
+
+.form-note {
+    grid-column: 1/-1;
+    font-size: 9px;
+    color: var(--muted);
+    margin: -10px 0 0;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.site-footer {
+    background: var(--espresso);
+    color: var(--ivory);
+    text-align: center;
+    padding: 65px 20px 25px;
+}
+
+.footer-wordmark {
+    display: inline-block;
+}
+
+.site-footer>p {
+    font-size: 8px;
+    letter-spacing: .2em;
+    color: #c4b9aa;
+    margin: 25px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 8px;
+    letter-spacing: .17em;
+    margin: 25px 0 55px;
+}
+
+.site-footer small {
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: #a99f93;
+}
+
+
+/* ========================================
+   TABLET / MOBILE RESPONSIVE STYLES
+======================================== */
+
+@media(max-width:760px) {
+
+    .site-header {
+        height: 72px;
+        padding: 0 6vw;
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--ivory);
+        padding: 24px 6vw 30px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        border-top: 1px solid var(--line);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-cta {
+        text-align: center;
+    }
+
+    .hero {
+        height: 690px;
+        min-height: 590px;
+        max-height: 82vh;
+    }
+
+    .hero-content {
+        margin-left: 7vw;
+    }
+
+    .hero-caption {
+        left: 7vw;
+        right: auto;
+        font-size: 7px;
+    }
+
+    .section-pad {
+        padding: 82px 7vw;
+    }
+
+    .intro {
+        padding-top: 95px;
+        padding-bottom: 95px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .heading-note {
+        margin-top: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 300px 220px;
+        gap: 10px;
+    }
+
+    .gallery-tall {
+        grid-row: span 2;
+    }
+
+    .gallery-item span {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 7px;
+    }
+
+    .statement {
+        grid-template-columns: 1fr;
+    }
+
+    .statement-image {
+        min-height: 380px;
+    }
+
+    .statement-copy {
+        padding: 75px 7vw;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .about-photo {
+        height: 480px;
+        margin-right: 15px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .experience h2 {
+        margin-bottom: 45px;
+    }
+
+    .investment {
+        min-height: 480px;
+    }
+
+    .inquire {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+    .couples-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    }
+
+    .couples-gallery-item {
+        height: 300px;
+    }
+    .couples-gallery-wide {
+        grid-column: 1 / -1;
+        height: 280px;
+    }
+   
+}
+
+
+/* ========================================
+TABLET / MOBILE RESPONSIVE STYLES
+======================================== */
+    /* ========================================
+    ENGAGEMENTS & COUPLES GALLERY
+    ======================================== */
+
+    .couples-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .couples-gallery-item {
+        display: block;
+        height: 400px;
+        overflow: hidden;
+        background: var(--sand);
+    }
+
+    .couples-gallery-item img {
+        transition: transform .7s;
+    }
+
+    .couples-gallery-item:hover img {
+        transform: scale(1.04);
+    }
+    /* Full-width horizontal couples photo */
+    .couples-gallery-wide {
+        grid-column: 1 / -1;
+        height: 420px;
+    }
+
+    .couples-portfolio {
+        background: var(--sand);
+    }
+
+/* ========================================
+   SMALL MOBILE RESPONSIVE STYLES
+======================================== */
+
+@media(max-width:480px) {
+
+    .announcement {
+        font-size: 7px;
+        letter-spacing: .13em;
+    }
+
+    .wordmark {
+        font-size: 17px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero-content {
+        margin-left: 6vw;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .gallery {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-item,
+    .gallery-tall {
+        height: 360px;
+    }
+
+    .gallery-item:nth-child(2) {
+        height: 260px;
+    }
+
+    .about-photo {
+        height: 400px;
+    }
+
+    .inquiry-form {
+        grid-template-columns: 1fr;
+    }
+
+    .inquiry-form .full,
+    .form-note {
+        grid-column: auto;
+    }
+    .couples-gallery {
+    grid-template-columns: 1fr;
+    }
+
+    .couples-gallery-item {
+        height: 360px;
+    }
+    .couples-gallery-wide {
+        height: 240px;
+    }
+
+}
+
+
+/* =================================
+   INVESTMENT PAGE
+================================= */
+
+.investment-page {
+    background: var(--ivory);
+    padding-top: 110px;
+    padding-bottom: 100px;
+}
+
+/* INTRO */
+
+.investment-intro {
+    max-width: 760px;
+    margin: 0 auto 120px;
+    text-align: center;
+}
+
+.investment-intro h2 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+/* .investment-intro h2 em {
+    color: var(--clay);
+} */
+.investment-intro h2 {
+    color: var(--espresso);
+}
+
+.investment-intro h2 em {
+    color: var(--espresso);
+}
+
+.investment-intro > p:last-child {
+    max-width: 540px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+
+/* PRICING SECTIONS */
+
+.pricing-section {
+    max-width: 1200px;
+    margin: 0 auto 130px;
+}
+
+.pricing-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.pricing-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.pricing-heading h2 em {
+    color: var(--clay);
+}
+
+.pricing-heading > p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* PRICING CARDS */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    background: #fff;
+    padding: 40px 32px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.pricing-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--olive);
+    font-weight: 600;
+}
+
+.pricing-card h3 {
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 400;
+    margin: 18px 0 5px;
+}
+
+.price {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--clay);
+    margin: 0;
+}
+
+.pricing-line {
+    height: 1px;
+    background: var(--line);
+    margin: 25px 0;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 35px;
+}
+
+.pricing-card li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(48,40,32,.08);
+    line-height: 1.5;
+}
+
+.pricing-card .text-link {
+    margin-top: auto;
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.pricing-card.featured {
+    background: #f0ebe2;
+    border: 1px solid var(--clay);
+}
+
+.popular-label {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    background: var(--clay);
+    color: white;
+    padding: 9px 13px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.pricing-footnote {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+
+/* ELOPEMENTS */
+
+.elopement-section {
+    padding-top: 30px;
+}
+
+
+/* COUPLES */
+
+.couples-section {
+    padding-top: 30px;
+}
+
+
+/* DESTINATION */
+
+.destination-note {
+    background: var(--olive);
+    padding: 12px;
+    margin: 0 -40px 120px;
+    color: white;
+}
+
+.destination-content {
+    background:
+        linear-gradient(
+            rgba(48, 40, 32, 0.45),
+            rgba(48, 40, 32, 0.45)
+        ),
+        url("images/alaska1.jpg") center/cover no-repeat;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 550px;
+    padding: 100px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* .destination-content h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.destination-content h2 em {
+    color: #e9d6c4;
+} */
+
+.destination-content h2 {
+    font-family: "WindSong", cursive;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 25px 0;
+}
+/* INCLUDED */
+
+.included-section {
+    max-width: 1100px;
+    margin: 0 auto 120px;
+}
+
+.included-section > .eyebrow,
+.included-section > h2 {
+    text-align: center;
+}
+
+.included-section > h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 20px 0 55px;
+}
+
+.included-section > h2 em {
+    color: var(--clay);
+}
+
+.included-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+}
+
+.included-grid article {
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+}
+
+.included-grid article span {
+    color: var(--clay);
+    font-family: var(--serif);
+    font-size: 22px;
+}
+
+.included-grid h3 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 20px 0 12px;
+}
+
+.included-grid p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* BOTTOM CTA */
+
+.investment-bottom {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.investment-bottom h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.investment-bottom h2 em {
+    color: var(--clay);
+}
+
+.investment-bottom > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+        gap: 18px;
+    }
+
+    .pricing-card {
+        padding: 35px 28px;
+    }
+
+    .included-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .destination-note {
+        margin-left: -20px;
+        margin-right: -20px;
+        padding: 75px 25px;
+    }
+
+    .investment-intro {
+        margin-bottom: 85px;
+    }
+
+    .pricing-section {
+        margin-bottom: 90px;
+    }
+
+    .included-section {
+        margin-bottom: 85px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .investment-page {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .pricing-card {
+        padding: 30px 24px;
+    }
+
+    .pricing-heading {
+        margin-bottom: 35px;
+    }
+
+    .destination-note {
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+}
+/* ========================================
+   MOBILE RESPONSIVE FIXES
+======================================== */
+
+@media (max-width: 850px) {
+
+    /* HEADER */
+    .site-header {
+        height: 72px;
+        padding: 0 6vw;
+    }
+
+    .main-nav {
+        top: 72px;
+    }
+
+    /* HERO */
+    .hero {
+        height: 690px;
+        min-height: 560px;
+        max-height: 82vh;
+    }
+
+    .hero-content {
+        margin-left: 7vw;
+        padding-right: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(52px, 10vw, 70px);
+    }
+
+    .hero-caption {
+        left: 7vw;
+        right: auto;
+    }
+
+    /* GENERAL SPACING */
+    .section-pad {
+        padding: 75px 7vw;
+    }
+
+    .intro {
+        padding: 85px 7vw;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .heading-note {
+        margin-top: 15px;
+    }
+
+    /* GALLERY */
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 280px 220px;
+        gap: 10px;
+    }
+
+    .gallery-tall {
+        grid-row: span 2;
+    }
+
+    .gallery-item span {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 7px;
+    }
+
+    /* STATEMENT */
+    .statement {
+        grid-template-columns: 1fr;
+    }
+
+    .statement-image {
+        min-height: 350px;
+    }
+
+    .statement-copy {
+        padding: 65px 7vw;
+    }
+
+    /* ABOUT */
+    .about {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-photo {
+        height: 430px;
+        margin-right: 15px;
+    }
+
+    /* EXPERIENCE */
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .experience h2 {
+        margin-bottom: 40px;
+    }
+
+    /* INVESTMENT */
+    .investment {
+        min-height: 430px;
+    }
+
+    .investment-page {
+        padding: 75px 7vw;
+    }
+
+    .investment-intro {
+        margin-bottom: 75px;
+    }
+
+    .pricing-section {
+        margin-bottom: 85px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+        gap: 18px;
+    }
+
+    .pricing-card {
+        padding: 32px 25px;
+    }
+
+    .pricing-heading {
+        margin-bottom: 35px;
+    }
+
+    .included-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .destination-note {
+        margin-left: -7vw;
+        margin-right: -7vw;
+        padding: 12px;
+    }
+
+    .destination-content {
+        min-height: 450px;
+        padding: 65px 20px;
+    }
+
+    .destination-content h2 {
+        font-size: clamp(40px, 8vw, 58px);
+        line-height: 1.4;
+    }
+
+    .destination-content > p:not(.eyebrow) {
+        font-size: 12px;
+    }
+
+    /* INQUIRY */
+    .inquire {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* COUPLES GALLERY */
+    .couples-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .couples-gallery-item {
+        height: 300px;
+    }
+
+    .couples-gallery-wide {
+        grid-column: 1 / -1;
+        height: 260px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    /* ANNOUNCEMENT */
+    .announcement {
+        font-size: 7px;
+        letter-spacing: .12em;
+    }
+
+    /* HEADER */
+    .wordmark {
+        font-size: 17px;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    /* INTRO */
+    .intro h2 {
+        font-size: 40px;
+    }
+
+    /* GENERAL SPACING */
+    .section-pad {
+        padding: 65px 6vw;
+    }
+
+    /* GALLERY */
+    .gallery {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-item,
+    .gallery-tall {
+        height: 340px;
+    }
+
+    .gallery-item:nth-child(2) {
+        height: 260px;
+    }
+
+    /* ABOUT */
+    .about-photo {
+        height: 380px;
+    }
+
+    /* INVESTMENT PAGE */
+    .investment-page {
+        padding: 60px 6vw;
+    }
+
+    .investment-intro h2 {
+        font-size: 42px;
+    }
+
+    .pricing-heading h2 {
+        font-size: 36px;
+    }
+
+    .pricing-card {
+        padding: 28px 22px;
+    }
+
+    /* DESTINATION */
+    .destination-content {
+        min-height: 400px;
+        padding: 50px 15px;
+    }
+
+    .destination-content h2 {
+        font-size: 42px;
+        line-height: 1.4;
+    }
+
+    /* INQUIRY FORM */
+    .inquiry-form {
+        grid-template-columns: 1fr;
+    }
+
+    .inquiry-form .full,
+    .form-note {
+        grid-column: auto;
+    }
+
+    /* COUPLES GALLERY */
+    .couples-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .couples-gallery-item {
+        height: 340px;
+    }
+
+    .couples-gallery-wide {
+        height: 240px;
+    }
+
+    /* FOOTER */
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+}
