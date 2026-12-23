@@ -17,14 +17,42 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Temporary mailto form. Change YOUR-EMAIL@example.com in this file and index.html.
-// For a proper online form, follow the setup notes in README.md.
-document.getElementById('inquiry-form').addEventListener('submit', event => {
+
+// GOOGLE APPS SCRIPT INQUIRY FORM
+
+const scriptURL = 'https://script.google.com/macros/s/AKfycbxAGD-S6CVIz2eeN-_RXC_PcD-_t9lnc1nRKuMNGcD0tXJaRp6du8kxSnR6xhwvPoy8/exec';
+
+const form = document.getElementById('inquiry-form');
+
+form.addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = encodeURIComponent('Photography inquiry — ' + data.get('name'));
-  const body = encodeURIComponent(
-    `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nDate: ${data.get('date')}\nLocation: ${data.get('location')}\n\nPlans:\n${data.get('message')}`
-  );
-  window.location.href = `mailto:tori.a.photographs@gmail.com?subject=${subject}&body=${body}`;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'SENDING...';
+
+  fetch(scriptURL, {
+    method: 'POST',
+    body: new FormData(form)
+  })
+  .then(() => {
+    form.reset();
+    submitButton.textContent = 'INQUIRY SENT ✓';
+
+    alert('Thank you for your inquiry! I will be in touch soon.');
+
+    setTimeout(() => {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'SEND YOUR INQUIRY <span>↗</span>';
+    }, 4000);
+  })
+  .catch(error => {
+    console.error('Error!', error.message);
+
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'SEND YOUR INQUIRY <span>↗</span>';
+
+    alert('Something went wrong. Please email me directly at tori.a.photographs@gmail.com.');
+  });
 });
