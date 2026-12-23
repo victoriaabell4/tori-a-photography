@@ -145,7 +145,7 @@ img {
 }
 
 .hero-image {
-    background: url("images/BACKGROUNDIMAGE.jpg") center 48% / cover no-repeat;
+    background: url("BACKGROUNDIMAGE.jpg") center 48% / cover no-repeat;
 }
 
 .hero-shade {
@@ -401,7 +401,7 @@ h2 em {
 }
 
 .statement-image {
-    background: url("images/AZcouple1.jpg") center/cover;
+    background: url("AZcouple1.jpg") center/cover;
     min-height: 550px;
 }
 
@@ -1104,7 +1104,7 @@ TABLET / MOBILE RESPONSIVE STYLES
             rgba(48, 40, 32, 0.45),
             rgba(48, 40, 32, 0.45)
         ),
-        url("images/alaska1.jpg") center/cover no-repeat;
+        url("alaska1.jpg") center/cover no-repeat;
 
     background-size: cover;
     background-position: center;
