@@ -26,5 +26,5 @@ document.getElementById('inquiry-form').addEventListener('submit', event => {
   const body = encodeURIComponent(
     `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nDate: ${data.get('date')}\nLocation: ${data.get('location')}\n\nPlans:\n${data.get('message')}`
   );
-  window.location.href = `mailto:YOUR-EMAIL@example.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:tori.a.photographs@gmail.com?subject=${subject}&body=${body}`;
 });
